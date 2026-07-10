@@ -1,0 +1,384 @@
+/* ==========================================================
+   Jonah Day Creative Studio — shared styles
+   ========================================================== */
+
+:root {
+  --cream: #faeee1;
+  --paper: #f8f3ea;
+  --ink: #3e2a18;
+  --rust: #8c4a1f;
+  --brown: #6b3a10;
+  --hero-overlay: rgba(40, 24, 12, 0.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'EB Garamond', Georgia, serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Header / Nav ---------- */
+
+.site-header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 48px;
+}
+
+.site-header .logo img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+
+.site-nav {
+  display: flex;
+  gap: 44px;
+}
+
+.site-nav a {
+  color: #f5ecdd;
+  font-size: 22px;
+  letter-spacing: .5px;
+  text-shadow: 0 1px 6px rgba(0,0,0,.35);
+  transition: opacity .2s;
+}
+
+.site-nav a:hover { opacity: .75; }
+
+.site-nav a.active { text-decoration: underline; text-underline-offset: 6px; }
+
+/* ---------- Heroes ---------- */
+
+.hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay);
+}
+
+.hero > * { position: relative; }
+
+.hero-home { height: 100vh; height: 100svh; min-height: 560px; }
+
+.hero-page { height: 420px; }
+
+.hero-title {
+  color: #f8efe0;
+  font-weight: 400;
+  font-size: clamp(48px, 6vw, 72px);
+  letter-spacing: 2px;
+  text-shadow: 0 2px 14px rgba(0,0,0,.35);
+}
+
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  transform: translateX(-50%);
+  color: #f5ecdd;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0,0,0,.4);
+}
+
+.hero-scroll .chevron {
+  display: block;
+  margin: 6px auto 0;
+  width: 22px; height: 22px;
+  border-right: 2px solid #f5ecdd;
+  border-bottom: 2px solid #f5ecdd;
+  transform: rotate(45deg);
+}
+
+/* ---------- Overlap sections ---------- */
+
+.section {
+  max-width: 1150px;
+  margin: 110px auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+}
+
+.section-img { grid-row: 1; }
+.section-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.section-card {
+  grid-row: 1;
+  background: var(--paper);
+  box-shadow: 0 4px 24px rgba(62, 42, 24, .12);
+  padding: 52px 48px;
+  z-index: 2;
+}
+
+/* image left, card right */
+.img-left  .section-img  { grid-column: 1 / 8; }
+.img-left  .section-card { grid-column: 5 / 13; }
+
+/* image right, card left */
+.img-right .section-img  { grid-column: 6 / 13; }
+.img-right .section-card { grid-column: 1 / 7; }
+
+/* lighter overlap variant — card only slightly covers the image */
+.img-left.overlap-slight .section-img  { grid-column: 1 / 8; }
+.img-left.overlap-slight .section-card { grid-column: 7 / 13; padding: 44px 40px; }
+
+.section-card h2 {
+  font-weight: 500;
+  font-size: 26px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.section-card h2.title-case { text-transform: none; letter-spacing: 1px; }
+
+.section-card p { margin-bottom: 18px; }
+
+.learn-more {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.learn-more::after { content: " ›"; font-size: 18px; }
+
+.learn-more:hover { color: var(--rust); }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  background: var(--brown);
+  color: #f5ecdd;
+  padding: 14px 28px;
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: 2px;
+  border: none;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.btn:hover { background: var(--rust); }
+
+/* ---------- Contact form ---------- */
+
+.contact-card {
+  background: var(--paper);
+  box-shadow: 0 4px 24px rgba(62, 42, 24, .12);
+  padding: 56px 60px;
+}
+
+.contact-card h2 {
+  text-align: center;
+  font-weight: 400;
+  font-size: 34px;
+  margin-bottom: 34px;
+}
+
+.contact-card label {
+  display: block;
+  margin-bottom: 26px;
+  font-size: 18px;
+}
+
+.contact-card input[type="text"],
+.contact-card input[type="email"],
+.contact-card input[type="tel"] {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rust);
+  font-family: inherit;
+  font-size: 18px;
+  color: var(--ink);
+  padding: 6px 2px;
+  outline: none;
+}
+
+.contact-card textarea {
+  display: block;
+  width: 100%;
+  height: 120px;
+  margin-top: 10px;
+  background: #fff;
+  border: 1px solid var(--rust);
+  font-family: inherit;
+  font-size: 18px;
+  color: var(--ink);
+  padding: 10px;
+  outline: none;
+  resize: vertical;
+}
+
+.upload-btn {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--rust);
+  font-family: inherit;
+  font-size: 18px;
+  color: var(--ink);
+  padding: 14px;
+  margin-bottom: 22px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.upload-btn:hover { background: rgba(140, 74, 31, .07); }
+
+.send-btn {
+  width: 100%;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 16px;
+}
+
+/* ---------- Portfolio ---------- */
+
+.portfolio {
+  text-align: center;
+  margin: 90px auto 110px;
+  padding: 0 40px;
+}
+
+.portfolio h2 {
+  font-weight: 400;
+  font-size: 32px;
+  margin-bottom: 34px;
+}
+
+.portfolio iframe {
+  width: 100%;
+  max-width: 560px;
+  border: 0;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 38px 56px;
+  flex-wrap: wrap;
+}
+
+.footer-nav { display: flex; gap: 34px; }
+
+.footer-nav a {
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.footer-nav a:hover { color: var(--rust); }
+
+.footer-copy {
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  color: var(--rust);
+}
+
+.footer-social { display: flex; gap: 22px; }
+
+.footer-social svg {
+  width: 26px; height: 26px;
+  fill: var(--rust);
+  transition: opacity .2s;
+}
+
+.footer-social a:hover svg { opacity: .7; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+
+  .site-header { padding: 16px 20px; }
+  .site-header .logo img { width: 60px; height: 60px; }
+  .site-nav { gap: 20px; }
+  .site-nav a { font-size: 17px; }
+
+  .hero-page { height: 300px; }
+
+  .section {
+    display: block;
+    margin: 56px auto;
+    padding: 0 20px;
+  }
+  .section-img img { width: 100%; height: auto; max-height: 70vh; }
+  .section-card { margin: -56px 14px 0; padding: 32px 26px; }
+  .section-card h2 { font-size: 22px; }
+
+  .contact-card { padding: 36px 24px; }
+  .contact-card h2 { font-size: 28px; }
+
+  .portfolio { margin: 64px auto 72px; padding: 0 20px; }
+  .portfolio iframe { height: 380px; }
+
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+    gap: 18px;
+  }
+  .footer-nav { justify-content: center; flex-wrap: wrap; gap: 22px; }
+}
+
+@media (max-width: 420px) {
+  .site-header { padding: 12px 14px; }
+  .site-header .logo img { width: 48px; height: 48px; }
+  .site-nav { gap: 14px; }
+  .site-nav a { font-size: 15px; }
+
+  .hero-title { font-size: 42px; }
+  .hero-scroll { font-size: 12px; letter-spacing: 2px; }
+
+  .section-card { margin: -44px 8px 0; padding: 26px 20px; }
+
+  .btn { width: 100%; text-align: center; }
+}
+
+/* Larger touch targets on coarse pointers */
+@media (pointer: coarse) {
+  .site-nav a, .footer-nav a { padding: 8px 4px; }
+  .contact-card input[type="text"],
+  .contact-card input[type="email"],
+  .contact-card input[type="tel"] { padding: 10px 2px; }
+}
